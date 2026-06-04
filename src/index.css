@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #131313;
+    color: #e5e2e1;
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #131313;
+    border-left: 4px solid #e5e2e1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00dce6;
+    border: 2px solid #131313;
+  }
+}
+
+/* CRT Screen Effect overlay */
+.crt-overlay {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 9999;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Screen flicker simulation */
+@keyframes flicker {
+  0% { opacity: 0.985; }
+  50% { opacity: 1; }
+  100% { opacity: 0.985; }
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+/* Glitch Animation */
+@keyframes glitch-anim {
+  0% { clip: rect(74px, 9999px, 83px, 0); }
+  5% { clip: rect(4px, 9999px, 87px, 0); }
+  10% { clip: rect(22px, 9999px, 4px, 0); }
+  15% { clip: rect(27px, 9999px, 81px, 0); }
+  20% { clip: rect(38px, 9999px, 96px, 0); }
+  25% { clip: rect(18px, 9999px, 7px, 0); }
+  30% { clip: rect(32px, 9999px, 80px, 0); }
+  35% { clip: rect(96px, 9999px, 9px, 0); }
+  40% { clip: rect(48px, 9999px, 75px, 0); }
+  45% { clip: rect(10px, 9999px, 42px, 0); }
+  50% { clip: rect(85px, 9999px, 20px, 0); }
+  55% { clip: rect(19px, 9999px, 49px, 0); }
+  60% { clip: rect(73px, 9999px, 66px, 0); }
+  65% { clip: rect(54px, 9999px, 90px, 0); }
+  70% { clip: rect(21px, 9999px, 47px, 0); }
+  75% { clip: rect(8px, 9999px, 2px, 0); }
+  80% { clip: rect(61px, 9999px, 35px, 0); }
+  85% { clip: rect(44px, 9999px, 94px, 0); }
+  90% { clip: rect(81px, 9999px, 51px, 0); }
+  95% { clip: rect(2px, 9999px, 14px, 0); }
+  100% { clip: rect(98px, 9999px, 33px, 0); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+  background: #131313;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff24e4;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #00f3ff;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+/* Brutalist Button Offset Shadows & Interaction */
+.btn-brutal {
+  border: 4px solid #e5e2e1;
+  background-color: #131313;
+  color: #e5e2e1;
+  position: relative;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-brutal:active {
+  transform: translate(8px, 8px);
+  box-shadow: none !important;
+}
+
+.brutal-card {
+  border: 8px solid #e5e2e1;
+  background: #131313;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.brutal-card:hover {
+  border-color: #ff24e4;
+}
+
+/* Chess Board specific styles */
+.chess-square {
+  transition: all 0.2s ease;
+}
+.chess-square:hover {
+  box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.5);
+  cursor: pointer;
+}
+.chess-piece {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.chess-piece:hover {
+  transform: scale(1.1) translateY(-4px);
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* Stripes overlay for ELO progress */
+.progress-bar-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0, 0, 0, 0.2) 10px,
+    rgba(0, 0, 0, 0.2) 20px
+  );
+}
+
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
